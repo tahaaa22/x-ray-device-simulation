@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Medical Dark Theme - Radiology Workstation Style */
+    --background: 220 20% 8%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    /* Medical Blue Primary */
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 210 100% 60%;
+
+    /* Cool Gray Secondary */
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 15% 55%;
+
+    /* Cyan Accent */
+    --accent: 185 80% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Status Colors */
+    --status-ready: 142 70% 45%;
+    --status-warning: 38 95% 50%;
+    --status-danger: 0 72% 55%;
+    --status-info: 200 95% 50%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 210 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom Medical UI */
+    --panel-bg: 220 18% 11%;
+    --panel-border: 220 15% 22%;
+    --indicator-glow: 0 0 20px;
+    --button-glow: 0 0 15px;
+
+    /* Sidebar */
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 210 20% 85%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 210 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Medical Panel Styles */
+  .medical-panel {
+    @apply bg-card border border-border rounded-lg p-4;
+    background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(220 18% 10%) 100%);
+  }
+
+  .medical-panel-header {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3 pb-2 border-b border-border;
+  }
+
+  /* Glowing Status Indicators */
+  .status-indicator {
+    @apply w-3 h-3 rounded-full relative;
+  }
+
+  .status-indicator::after {
+    content: '';
+    @apply absolute inset-0 rounded-full animate-pulse;
+    box-shadow: var(--indicator-glow) currentColor;
+  }
+
+  .status-ready {
+    @apply bg-[hsl(var(--status-ready))];
+    --indicator-glow: 0 0 12px;
+  }
+
+  .status-warning {
+    @apply bg-[hsl(var(--status-warning))];
+    --indicator-glow: 0 0 12px;
+  }
+
+  .status-danger {
+    @apply bg-[hsl(var(--status-danger))];
+    --indicator-glow: 0 0 12px;
+  }
+
+  /* Touch-friendly buttons */
+  .touch-button {
+    @apply relative overflow-hidden transition-all duration-200;
+  }
+
+  .touch-button:active {
+    @apply scale-95;
+  }
+
+  /* Detector Screen */
+  .detector-screen {
+    @apply relative overflow-hidden;
+    background: radial-gradient(ellipse at center, hsl(220 20% 6%) 0%, hsl(220 25% 3%) 100%);
+  }
+
+  /* Exposure flash animation */
+  @keyframes exposure-flash {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .exposure-flash {
+    animation: exposure-flash 0.8s ease-out forwards;
+  }
+
+  /* Scanning line animation */
+  @keyframes scan-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  .scan-line {
+    animation: scan-line 2s linear infinite;
+  }
+
+  /* Status log scroll */
+  .status-log {
+    @apply font-mono text-xs leading-relaxed;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary)) transparent;
+  }
+
+  .status-log::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .status-log::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .status-log::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary));
+    border-radius: 2px;
+  }
+
+  /* Slider track glow */
+  .slider-glow {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.4);
+  }
+
+  /* Grid pattern overlay */
+  .grid-overlay {
+    background-image: 
+      linear-gradient(hsl(var(--primary) / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Workflow step indicator */
+  .workflow-step {
+    @apply relative flex items-center gap-2 px-4 py-2 text-sm font-medium transition-all;
+  }
+
+  .workflow-step.active {
+    @apply text-primary;
+  }
+
+  .workflow-step.completed {
+    @apply text-[hsl(var(--status-ready))];
+  }
+
+  .workflow-step::after {
+    content: '';
+    @apply absolute bottom-0 left-0 right-0 h-0.5 bg-current scale-x-0 transition-transform origin-left;
+  }
+
+  .workflow-step.active::after,
+  .workflow-step.completed::after {
+    @apply scale-x-100;
+  }
+
+  /* Pulse glow for active elements */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px hsl(var(--primary) / 0.5); }
+    50% { box-shadow: 0 0 20px hsl(var(--primary) / 0.8); }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Image processing effect */
+  .xray-image {
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+  }
+
+  .xray-inverted {
+    filter: grayscale(100%) invert(1);
+  }
+}
