@@ -190,7 +190,7 @@ Pre-configured protocols with optimized parameters:
 
 ### IEC 60601-2-54
 
-The particular standard governing the basic safety and essential performance of diagnostic X-ray equipment used for radiography and fluoroscopy. It complements IEC 60601-1 by addressing X-ray–specific risks, including radiation dose control, beam limitation, filtration, image quality optimization, and protection of patients, operators, and the environment. The standard enforces the ALARA principle and ensures that diagnostic image quality is achieved with the lowest reasonably achievable radiation exposure.
+The particular standard governing the basic safety and essential performance of diagnostic X-ray equipment used for radiography and fluoroscopy. It complements IEC 60601-1 by addressing X-ray-specific risks, including radiation dose control, beam limitation, filtration, image quality optimization, and protection of patients, operators, and the environment. The standard enforces the ALARA principle and ensures that diagnostic image quality is achieved with the lowest reasonably achievable radiation exposure.
 
 ### Research Paper
 
@@ -209,7 +209,27 @@ https://pmc.ncbi.nlm.nih.gov/articles/PMC9797157/
 - Leakage: ≤ 1 mGy/hr @ 1 m
 - Dose accuracy: ± 20%
 
+## Quick Start
+
+```bash
+git clone https://github.com/tahaaa22/x-ray-device-simulation.git
+cd x-ray-device-simulation
+npm install
+npm run dev
+```
+
+To type-check and build for production:
+
+```bash
+npx tsc --noEmit
+npm run build
+```
+
 ## Disclaimer
 
 **For Educational Purposes Only** - This is a simulation system for radiographic training. Not for clinical use. All dose values are estimated/simulated for educational purposes.
+
+## License
+
+Released under the [MIT License](LICENSE).
 
